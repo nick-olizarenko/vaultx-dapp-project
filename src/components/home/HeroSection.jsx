@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { brandImages, showcaseAssets } from 'assets/remoteImages';
+import { normalizeShowcaseAsset } from '../../data/assets';
+import AssetDetailDrawer from '../assets/AssetDetailDrawer';
 
 function MiniStat({ label, value }) {
   return (
@@ -11,7 +13,7 @@ function MiniStat({ label, value }) {
   );
 }
 
-function AssetCard({ asset, active, setActive }) {
+function AssetCard({ asset, active, setActive, onOpenDetails }) {
   const navigate = useNavigate();
   return (
     <div className="vx-card-strong" style={{ overflow: 'hidden' }}>
@@ -54,6 +56,7 @@ function AssetCard({ asset, active, setActive }) {
           </div>
         </div>
         <button className="vx-btn" onClick={() => navigate('/presale')} style={{ width: '100%' }}>Enter Presale</button>
+        <button onClick={onOpenDetails} style={{ width: '100%', marginTop: 10, background: 'transparent', border: '1px solid rgba(228,211,169,.22)', color: 'var(--text)', borderRadius: 999, padding: '11px 0', cursor: 'pointer', fontFamily: 'Manrope, sans-serif', fontWeight: 700, fontSize: 13 }}>View investor details</button>
         <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 18 }}>
           {showcaseAssets.map((_, i) => (
             <button
@@ -78,6 +81,7 @@ function AssetCard({ asset, active, setActive }) {
 
 export default function HeroSection() {
   const [active, setActive] = useState(0);
+  const [detailAsset, setDetailAsset] = useState(null);
   const navigate = useNavigate();
   const asset = showcaseAssets[active];
 
@@ -111,8 +115,9 @@ export default function HeroSection() {
             <MiniStat label="Presale rate" value="2M VTX" />
           </div>
         </div>
-        <AssetCard asset={asset} active={active} setActive={setActive} />
+        <AssetCard asset={asset} active={active} setActive={setActive} onOpenDetails={() => setDetailAsset(normalizeShowcaseAsset(asset))} />
       </div>
+      <AssetDetailDrawer open={Boolean(detailAsset)} asset={detailAsset} onClose={() => setDetailAsset(null)} />
       <style>{`@media(max-width:980px){section .vx-container{grid-template-columns:1fr!important}.vx-card{grid-template-columns:1fr!important}}`}</style>
     </section>
   );

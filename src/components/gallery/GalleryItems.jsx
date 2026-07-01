@@ -6,21 +6,14 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import LinearProgress from '@mui/material/LinearProgress';
-import { galleryImages } from 'assets/remoteImages';
-
-const DATA = [
-  { id:'VX-101', name:'Brickell Residence Fund', location:'Miami, Florida', type:'Residential', min:'$500', apy:'8.4%', funded:76, img:galleryImages[0], status:'Open' },
-  { id:'VX-205', name:'Downtown Office Core', location:'Chicago, Illinois', type:'Commercial', min:'$1,000', apy:'9.1%', funded:63, img:galleryImages[1], status:'Open' },
-  { id:'VX-317', name:'Golden Gate Apartments', location:'San Francisco, California', type:'Multifamily', min:'$750', apy:'7.8%', funded:82, img:galleryImages[2], status:'Allocation' },
-  { id:'VX-412', name:'Austin Growth Portfolio', location:'Austin, Texas', type:'Mixed-use', min:'$500', apy:'8.7%', funded:69, img:galleryImages[3], status:'Open' },
-  { id:'VX-518', name:'Distribution Hub I', location:'Dallas, Texas', type:'Logistics', min:'$1,250', apy:'9.6%', funded:58, img:galleryImages[4], status:'Open' },
-  { id:'VX-624', name:'Manhattan Income Tower', location:'New York, New York', type:'Office', min:'$2,000', apy:'8.2%', funded:88, img:galleryImages[5], status:'Priority' },
-];
+import { galleryAssets as DATA } from '../../data/assets';
+import AssetDetailDrawer from '../assets/AssetDetailDrawer';
 
 const FILTERS = ['All', 'Residential', 'Commercial', 'Multifamily', 'Mixed-use', 'Logistics', 'Office'];
 
 export default function GalleryItems() {
   const [filter, setFilter] = useState('All');
+  const [selected, setSelected] = useState(null);
 
   const items = useMemo(() => filter === 'All' ? DATA : DATA.filter(item => item.type === filter), [filter]);
 
@@ -91,7 +84,7 @@ export default function GalleryItems() {
                 <Typography sx={{ mt:1, fontSize:'13px', color:'var(--muted)' }}>{item.funded}% of allocation completed</Typography>
 
                 <Stack direction="row" spacing={1.5} sx={{ mt:3 }}>
-                  <Button variant="contained" fullWidth>View Asset</Button>
+                  <Button variant="contained" fullWidth onClick={() => setSelected(item)}>View Asset</Button>
                   <Button variant="outlined" fullWidth sx={{ borderRadius:'999px', borderColor:'rgba(228,211,169,.18)', color:'var(--text)', textTransform:'none', '&:hover':{ borderColor:'rgba(215,181,109,.34)', background:'rgba(255,255,255,.03)' } }}>Tokenize</Button>
                 </Stack>
               </Box>
@@ -99,6 +92,8 @@ export default function GalleryItems() {
           </Grid>
         ))}
       </Grid>
+
+      <AssetDetailDrawer open={Boolean(selected)} asset={selected} onClose={() => setSelected(null)} />
     </Box>
   );
 }
