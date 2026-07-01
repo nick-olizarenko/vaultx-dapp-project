@@ -12,6 +12,7 @@ import Presale from './containers/pre-sale';
 import Mint from './containers/mint';
 import Stake from './containers/stake';
 import Contact from './containers/contact';
+import Compliance from './containers/compliance';
 import Ramper from './components/Ramper';
 import ERC20Balance from './components/ERC20Balance';
 
@@ -34,6 +35,7 @@ const App = () => {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
+              <Route path="/compliance" element={<Compliance />} />
               <Route path="/swap" element={<Swap />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/erc20balance" element={<ERC20Balance />} />
