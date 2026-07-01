@@ -1,0 +1,18 @@
+# Foundry harness for the VaultX Solidity contracts.
+#
+# Why Foundry: Truffle is EOL (archived Dec 2023) and not installed; Foundry
+# gives a real, fast compile + unit-test path. The spec's Truffle migration is
+# still delivered for literal compliance (Truffle/migrations/4_*.js).
+#
+# `src = "contracts"` matches the repo layout (truffle-config points there too).
+# `Migrations.sol` is a legacy Truffle-only file pinned to solc <0.7.0 and cannot
+# compile under 0.8.x — it is skipped so the 0.8.20 contracts build cleanly.
+[profile.default]
+src = "contracts"
+test = "test"
+out = "out"
+libs = ["lib"]
+solc = "0.8.20"
+optimizer = true
+optimizer_runs = 200
+skip = ["contracts/Migrations.sol"]
