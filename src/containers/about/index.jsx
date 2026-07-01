@@ -1,6 +1,23 @@
 import { useEffect, useRef } from 'react';
 import PartnersSection from '../../components/home/PartnersSection';
 import { brandImages } from 'assets/remoteImages';
+import nikita from 'assets/images/team/nikita.webp';
+import ajay from 'assets/images/team/ajay.png';
+import bhumish from 'assets/images/team/bhumish.png';
+import derek from 'assets/images/team/derek.png';
+import gow from 'assets/images/team/gow.png';
+import kevin from 'assets/images/team/kevin.png';
+import vladimir from 'assets/images/team/vladimir.png';
+
+const TEAM = [
+  { name: 'Nikita', role: 'Blockchain Engineer', img: nikita },
+  { name: 'Ajay', role: 'Smart Contract Lead', img: ajay },
+  { name: 'Bhumish', role: 'Protocol Engineer', img: bhumish },
+  { name: 'Derek', role: 'Frontend Lead', img: derek },
+  { name: 'Gow', role: 'Backend Engineer', img: gow },
+  { name: 'Kevin', role: 'Product Design', img: kevin },
+  { name: 'Vladimir', role: 'Security & Audits', img: vladimir },
+];
 
 const STATS = [
   { v: '$48M+', l: 'Tokenized assets' },
@@ -80,7 +97,7 @@ export default function About() {
             A clearer product layer for tokenized real-world assets.
           </h1>
           <p className="vx-copy" style={{ fontSize: 16, maxWidth: 650, marginTop: 22 }}>
-            VaultX is positioned as an RWA dApp for asset discovery, presale participation, holder utility, and transparent contract interactions. This page now uses product content instead of profile/member cards.
+            VaultX is positioned as an RWA dApp for asset discovery, presale participation, holder utility, and transparent contract interactions. This page leads with product content and closes with the team behind it.
           </p>
         </div>
       </div>
@@ -104,10 +121,10 @@ export default function About() {
               Real asset access should feel structured, explainable, and trustworthy.
             </h2>
             <p className="vx-copy" style={{ marginTop: 20 }}>
-              The updated interface removes unnecessary profile imagery and focuses on stronger product positioning. Users should immediately understand what the dApp does, what each module is for, and how wallet actions connect to the underlying contracts.
+              The updated interface focuses on stronger product positioning first, then introduces the team behind it. Users should immediately understand what the dApp does, what each module is for, and how wallet actions connect to the underlying contracts.
             </p>
             <p className="vx-copy">
-              The new content blocks are intentionally text-driven so the About page can be reviewed, edited, and expanded without relying on placeholder portraits or artificial member cards.
+              The new content blocks are intentionally text-driven so the About page can be reviewed, edited, and expanded easily, with the team shown as a concise supporting section.
             </p>
           </div>
           <div className="rv-r" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
@@ -154,6 +171,24 @@ export default function About() {
         </div>
       </div>
 
+      <div className="vx-section-soft">
+        <div className="vx-container">
+          <div className="vx-eyebrow" style={{ marginBottom: 18 }}>Team</div>
+          <h2 className="vx-title" style={{ fontSize: 'clamp(38px,5vw,64px)', maxWidth: 720, marginBottom: 32 }}>
+            The people behind VaultX.
+          </h2>
+          <div className="vx-team-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16 }}>
+            {TEAM.map((m) => (
+              <div key={m.name} className="vx-card card-lift" style={{ padding: 20, textAlign: 'center' }}>
+                <img src={m.img} alt={m.name} style={{ width: 96, height: 96, borderRadius: '50%', objectFit: 'cover', margin: '0 auto 14px', border: '1px solid rgba(215,181,109,.28)' }} />
+                <div style={{ fontSize: 17, fontWeight: 800, color: 'var(--text)', letterSpacing: '-.02em' }}>{m.name}</div>
+                <div className="mono" style={{ fontSize: 9, color: 'var(--gold-2)', letterSpacing: '.14em', textTransform: 'uppercase', marginTop: 6 }}>{m.role}</div>
+              </div>
+            ))}
+          </div>
+          <style>{`@media(max-width:900px){.vx-team-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:520px){.vx-team-grid{grid-template-columns:1fr!important}}`}</style>
+        </div>
+      </div>
       <PartnersSection />
       <style>{`
         @media(max-width:980px){.vx-container[style*='1fr 1fr'],.vx-container[style*='repeat(4, 1fr)'],.vx-container[style*='repeat(4,1fr)']{grid-template-columns:1fr!important}}
