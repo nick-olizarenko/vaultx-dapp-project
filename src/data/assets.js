@@ -8,9 +8,6 @@
 
 import { galleryImages } from 'assets/remoteImages';
 
-// Risk taxonomy used by AssetRiskSummary for coloring.
-export const RISK_LEVELS = ['Conservative', 'Moderate', 'Elevated'];
-
 export const galleryAssets = [
   {
     id: 'VX-101',

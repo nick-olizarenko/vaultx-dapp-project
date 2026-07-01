@@ -5,6 +5,7 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
+import MonoLabel from './MonoLabel';
 
 // Action panel. Investment action ("Request access") is wallet-gated the
 // same way the rest of the app gates Web3 actions: connected === account && library
@@ -23,9 +24,7 @@ export default function AssetActionPanel({ asset, onClose }) {
 
   return (
     <Box>
-      <Typography sx={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: 9, color: 'var(--gold-2)', letterSpacing: '.16em', textTransform: 'uppercase', mb: 1.4 }}>
-        Actions
-      </Typography>
+      <MonoLabel sx={{ mb: 1.4 }}>Actions</MonoLabel>
 
       {!connected && (
         <Box sx={{ p: 1.6, mb: 1.6, borderRadius: '14px', border: '1px solid rgba(215,181,109,.22)', background: 'rgba(215,181,109,.06)' }}>

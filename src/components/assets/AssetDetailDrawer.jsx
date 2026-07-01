@@ -8,6 +8,7 @@ import Typography from '@mui/material/Typography';
 import AssetMetricGrid from './AssetMetricGrid';
 import AssetRiskSummary from './AssetRiskSummary';
 import AssetActionPanel from './AssetActionPanel';
+import MonoLabel from './MonoLabel';
 
 // Investor-focused asset detail drawer. Opens from an asset card and
 // renders richer, investor-style information from existing frontend data only.
@@ -60,7 +61,7 @@ export default function AssetDetailDrawer({ open, asset, onClose }) {
             </Stack>
 
             <Box sx={{ position: 'absolute', left: 20, bottom: 16, right: 20 }}>
-              <Typography sx={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: 10, letterSpacing: '.16em', textTransform: 'uppercase', color: 'var(--gold-2)', mb: 0.7 }}>{asset.id}</Typography>
+              <MonoLabel size={10} sx={{ mb: 0.7 }}>{asset.id}</MonoLabel>
               <Typography sx={{ fontFamily: 'Manrope, sans-serif', fontSize: 26, fontWeight: 800, lineHeight: 1.05, letterSpacing: '-.04em', color: 'var(--text)' }}>{asset.name}</Typography>
               <Typography sx={{ fontSize: 13.5, color: 'var(--muted)', mt: 0.6 }}>{asset.location}</Typography>
             </Box>

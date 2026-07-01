@@ -2,6 +2,7 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Chip from '@mui/material/Chip';
 import Typography from '@mui/material/Typography';
+import MonoLabel from './MonoLabel';
 
 const RISK_TONE = {
   Conservative: { color: '#07110f', bg: 'linear-gradient(135deg, var(--green-2), #4f9e73)' },
@@ -22,9 +23,7 @@ export default function AssetRiskSummary({ asset }) {
 
   return (
     <Box>
-      <Typography sx={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: 9, color: 'var(--gold-2)', letterSpacing: '.16em', textTransform: 'uppercase', mb: 1.4 }}>
-        Risk &amp; status
-      </Typography>
+      <MonoLabel sx={{ mb: 1.4 }}>Risk & status</MonoLabel>
 
       <Stack direction="row" spacing={1} sx={{ mb: 1.8, flexWrap: 'wrap', gap: 1 }}>
         <Chip label={`Risk · ${asset.riskLevel}`} size="small" sx={{ ...chipBase, color: tone.color, background: tone.bg }} />
@@ -32,7 +31,7 @@ export default function AssetRiskSummary({ asset }) {
       </Stack>
 
       <Box sx={{ p: 2, borderRadius: '16px', border: '1px solid rgba(228,211,169,.13)', background: 'linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02))' }}>
-        <Typography sx={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: 9, color: 'var(--dim)', letterSpacing: '.12em', textTransform: 'uppercase', mb: 0.8 }}>Asset memo</Typography>
+        <MonoLabel tone="dim" sx={{ mb: 0.8 }}>Asset memo</MonoLabel>
         <Typography sx={{ color: 'var(--muted)', fontSize: 13.5, lineHeight: 1.75 }}>{asset.memo}</Typography>
       </Box>
     </Box>
