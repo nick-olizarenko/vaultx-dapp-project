@@ -32,3 +32,12 @@ typechain
 #Truffle files
 /Truffle/build
 /Truffle/data
+
+# Foundry
+/out
+/cache
+/broadcast
+/lib
+
+# Vite build output
+/dist
