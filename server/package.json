@@ -1,0 +1,22 @@
+{
+  "name": "vaultx-poc-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone public status API for the VaultX PoC (BE-12). No blockchain RPC, no frontend dependency.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node test/status.smoke.mjs && node test/documents.smoke.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0"
+  }
+}
