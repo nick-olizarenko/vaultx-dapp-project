@@ -1,8 +1,7 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react-swc';
 import { fileURLToPath } from 'node:url';
-import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill';
-import nodePolyfills from 'rollup-packages-polyfill-core';
+import { nodePolyfills } from 'vite-plugin-node-polyfills';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
@@ -42,26 +41,13 @@ export default defineConfig(({ mode }) => {
           },
         },
       }),
+      // Node globals (Buffer/process/global) + core module shims for the web3
+      // stack. Single plugin that works in both dev pre-bundling and build,
+      // replacing the old esbuild/rollup polyfill combo that hung `vite dev`.
+      nodePolyfills({
+        globals: { Buffer: true, global: true, process: true },
+      }),
     ],
-
-    define: {
-      'process.env': {
-        VITE_DCL_DEFAULT_ENV: env.VITE_DCL_DEFAULT_ENV,
-        VITE_BASE_URL: base,
-      },
-      global: 'globalThis',
-    },
-
-    optimizeDeps: {
-      esbuildOptions: {
-        define: {
-          global: 'globalThis',
-        },
-        plugins: [
-          NodeGlobalsPolyfillPlugin({ process: true, buffer: true }),
-        ],
-      },
-    },
 
     resolve: {
       alias: {
@@ -81,9 +67,6 @@ export default defineConfig(({ mode }) => {
 
     build: {
       sourcemap: false,
-      rollupOptions: {
-        plugins: [nodePolyfills()],
-      },
     },
   };
 });
