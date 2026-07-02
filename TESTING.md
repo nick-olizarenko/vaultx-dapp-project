@@ -6,7 +6,7 @@ Tasks covered: FE-11 / BE-12 / SC-13 (Group 1) and FE-21 / BE-22 / SC-23 (Group 
 
 ## Prereqs
 
-Node 18+, Foundry (`forge`, `cast`, `anvil`), `jq`, and a browser wallet (MetaMask or Rabby).
+Node 18+, Foundry (`forge`, `cast`, `anvil`), `jq`, and a browser wallet.
 
 ## Run the stack
 
